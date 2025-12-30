@@ -5,78 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pengisian Data Keluarga (Lanjutan)</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        /* Menggunakan style yang sama persis dengan tambah.html agar konsisten */
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            padding: 20px 40px;
-            background-color: #ffffff;
-            color: #000;
-        }
-
-        .back-link {
-            text-decoration: none; color: black; font-weight: bold;
-            display: flex; align-items: center; gap: 10px; font-size: 16px; margin-bottom: 20px;
-        }
-
-        h1 { text-align: center; font-size: 36px; font-weight: bold; margin-bottom: 30px; }
-        
-        .form-container { max-width: 1200px; margin: 0 auto; }
-        .input-group { display: flex; flex-direction: column; margin-bottom: 15px; }
-        label { font-weight: bold; margin-bottom: 8px; font-size: 14px; }
-        
-        input[type="text"], input[type="date"], input[type="number"], select {
-            padding: 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; outline: none;
-            background-color: white; width: 100%; box-sizing: border-box;
-        }
-        
-        /* Grid System */
-        .row { display: flex; gap: 20px; width: 100%; }
-        .col-full { width: 100%; }
-        .col-3 { flex: 1; }
-        .col-2 { flex: 1; }
-
-        .btn-container { margin-top: 40px; display: flex; flex-direction: column; gap: 15px; padding-bottom: 40px; }
-        .btn-green, .btn-cyan {
-            border: 1px solid #ccc; padding: 15px; width: 100%; font-weight: bold; font-size: 16px;
-            cursor: pointer; border-radius: 6px; display: flex; justify-content: center; align-items: center;
-            gap: 10px; color: black; text-decoration: none;
-        }
-        .btn-green { background-color: #33ff33; }
-        .btn-cyan { background-color: #1affff; }
-        .btn-green:hover, .btn-cyan:hover { opacity: 0.8; }
-
-        .family-member-section {
-            border-top: 2px dashed #ccc; margin-top: 30px; padding-top: 20px;
-            animation: fadeIn 0.5s;
-        }
-        .family-member-section:first-child { border-top: none; margin-top: 0; padding-top: 0; }
-
-        .member-header {
-            display: flex; justify-content: space-between; align-items: center;
-            margin-top: 20px; margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 10px;
-        }
-
-        .member-title { font-size: 24px; font-weight: 600; margin: 0; }
-
-        .btn-delete {
-            background-color: #ff4d4d; color: white; border: none; padding: 8px 15px;
-            border-radius: 4px; cursor: pointer; font-weight: bold; display: flex;
-            align-items: center; gap: 8px; font-size: 14px; transition: background 0.3s;
-        }
-        .btn-delete:hover { background-color: #cc0000; }
-        #family-members-container .family-member-section:first-child .btn-delete { display: none; }
-
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-        @media (max-width: 768px) {
-            body { padding: 15px; }
-            .row { flex-direction: column; gap: 0; }
-            .col-3, .col-2 { width: 100%; margin-bottom: 10px; }
-            .member-header { flex-direction: row; flex-wrap: wrap; gap: 10px; }
-        }
-    </style>
+    
 </head>
 <body>
 
