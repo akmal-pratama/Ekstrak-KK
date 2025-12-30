@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengisian Data Keluarga (Lanjutan)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Menggunakan style yang sama persis dengan tambah.html agar konsisten */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px 40px;
+            background-color: #ffffff;
+            color: #000;
+        }
+
+        .back-link {
+            text-decoration: none; color: black; font-weight: bold;
+            display: flex; align-items: center; gap: 10px; font-size: 16px; margin-bottom: 20px;
+        }
+
+        h1 { text-align: center; font-size: 36px; font-weight: bold; margin-bottom: 30px; }
+        
+        .form-container { max-width: 1200px; margin: 0 auto; }
+        .input-group { display: flex; flex-direction: column; margin-bottom: 15px; }
+        label { font-weight: bold; margin-bottom: 8px; font-size: 14px; }
+        
+        input[type="text"], input[type="date"], input[type="number"], select {
+            padding: 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; outline: none;
+            background-color: white; width: 100%; box-sizing: border-box;
+        }
+        
+        /* Grid System */
+        .row { display: flex; gap: 20px; width: 100%; }
+        .col-full { width: 100%; }
+        .col-3 { flex: 1; }
+        .col-2 { flex: 1; }
+
+        .btn-container { margin-top: 40px; display: flex; flex-direction: column; gap: 15px; padding-bottom: 40px; }
+        .btn-green, .btn-cyan {
+            border: 1px solid #ccc; padding: 15px; width: 100%; font-weight: bold; font-size: 16px;
+            cursor: pointer; border-radius: 6px; display: flex; justify-content: center; align-items: center;
+            gap: 10px; color: black; text-decoration: none;
+        }
+        .btn-green { background-color: #33ff33; }
+        .btn-cyan { background-color: #1affff; }
+        .btn-green:hover, .btn-cyan:hover { opacity: 0.8; }
+
+        .family-member-section {
+            border-top: 2px dashed #ccc; margin-top: 30px; padding-top: 20px;
+            animation: fadeIn 0.5s;
+        }
+        .family-member-section:first-child { border-top: none; margin-top: 0; padding-top: 0; }
+
+        .member-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-top: 20px; margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 10px;
+        }
+
+        .member-title { font-size: 24px; font-weight: 600; margin: 0; }
+
+        .btn-delete {
+            background-color: #ff4d4d; color: white; border: none; padding: 8px 15px;
+            border-radius: 4px; cursor: pointer; font-weight: bold; display: flex;
+            align-items: center; gap: 8px; font-size: 14px; transition: background 0.3s;
+        }
+        .btn-delete:hover { background-color: #cc0000; }
+        #family-members-container .family-member-section:first-child .btn-delete { display: none; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 768px) {
+            body { padding: 15px; }
+            .row { flex-direction: column; gap: 0; }
+            .col-3, .col-2 { width: 100%; margin-bottom: 10px; }
+            .member-header { flex-direction: row; flex-wrap: wrap; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="upload.html" class="back-link">
+        <i class="fa-solid fa-chevron-left"></i> Kembali
+    </a>
+
+    <h1>Pengisian Data Keluarga</h1>
+
+    <div class="form-container">
+        
+        <div class="input-group"><label>No KK</label><input type="text" placeholder="isian"></div>
+        <div class="row">
+            <div class="input-group col-3"><label>RT</label><input type="text" placeholder="isian"></div>
+            <div class="input-group col-3"><label>RW</label><input type="text" placeholder="isian"></div>
+            <div class="input-group col-3"><label>Desa/kelurahan</label><input type="text" placeholder="isian"></div>
+        </div>
+        <div class="row">
+            <div class="input-group col-3"><label>Kecamatan</label><input type="text" placeholder="isian"></div>
+            <div class="input-group col-3"><label>Kabupaten/Kota</label><input type="text" placeholder="isian"></div>
+            <div class="input-group col-3"><label>Provinsi</label><input type="text" placeholder="isian"></div>
+        </div>
+        <div class="input-group"><label>Tanggal Kartu Keluarga Dikeluarkan</label><input type="date"></div>
+
+        <div id="family-members-container">
+            <div class="family-member-section">
+                <div class="member-header">
+                    <h2 class="member-title">Anggota Keluarga 1</h2>
+                    <button type="button" class="btn-delete" onclick="hapusAnggota(this)">
+                        <i class="fa-solid fa-trash"></i> Hapus Data
+                    </button>
+                </div>
+
+                <div class="row">
+                    <div class="input-group col-3"><label>Nama Lengkap</label><input type="text" placeholder="isian"></div>
+                    <div class="input-group col-3"><label>Nomor Induk Kependudukan</label><input type="text" placeholder="isian"></div>
+                    <div class="input-group col-3"><label>Jenis Kelamin</label>
+                        <select><option value="" disabled selected>Pilih Jenis Kelamin</option><option value="Laki-laki">Laki-laki</option><option value="Perempuan">Perempuan</option></select>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="input-group col-3"><label>Tempat lahir</label><input type="text" placeholder="isian"></div>
+                    <div class="input-group col-3"><label>Tanggal Lahir</label><input type="date"></div>
+                    <div class="input-group col-3"><label>Agama</label>
+                        <select><option value="" disabled selected>Pilih Agama</option><option value="Islam">Islam</option><option value="Kristen Protestan">Kristen Protestan</option><option value="Kristen Katolik">Kristen Katolik</option><option value="Hindu">Hindu</option><option value="Budha">Budha</option><option value="Konghucu">Konghucu</option></select>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="input-group col-3"><label>Pendidikan</label>
+                        <select><option value="" disabled selected>Pilih Pendidikan</option><option value="SD">SD</option><option value="SMP">SMP</option><option value="SMA">SMA</option><option value="SMK">SMK</option><option value="Diploma">Diploma</option><option value="Sarjana (S1)">Sarjana (S1)</option><option value="Magister (S2)">Magister (S2)</option><option value="Doktor (S3)">Doktor (S3)</option></select>
+                    </div>
+                    <div class="input-group col-3"><label>Jenis Pekerjaan</label><input type="text" placeholder="isian"></div>
+                    <div class="input-group col-3"><label>Golongan Darah</label>
+                        <select><option value="" disabled selected>Pilih Gol. Darah</option><option value="A">A</option><option value="B">B</option><option value="AB">AB</option><option value="O">O</option></select>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="input-group col-3"><label>Status Perkawinan</label>
+                        <select><option value="" disabled selected>Pilih Status</option><option value="Kawin">Kawin</option><option value="Belum Kawin">Belum Kawin</option></select>
+                    </div>
+                    <div class="input-group col-3"><label>Tanggal Perkawinan</label><input type="date"></div>
+                    <div class="input-group col-3"><label>Status Hubungan dalam Keluarga</label>
+                        <select><option value="" disabled selected>Pilih Hubungan</option><option value="Kepala Keluarga">Kepala Keluarga</option><option value="Istri">Istri</option><option value="Anak">Anak</option></select>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="input-group col-3"><label>Kewarganegaraan</label><input type="text" placeholder="isian"></div>
+                    <div class="input-group col-3"><label>No Paspor</label><input type="text" placeholder="isian"></div>
+                    <div class="input-group col-3"><label>No KITAP</label><input type="text" placeholder="isian"></div>
+                </div>
+
+                <div class="row">
+                    <div class="input-group col-2"><label>Nama Ayah</label><input type="text" placeholder="isian"></div>
+                    <div class="input-group col-2"><label>Nama Ibu</label><input type="text" placeholder="isian"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="btn-container">
+            <button class="btn-green" onclick="tambahAnggota()">
+                <i class="fa-solid fa-plus"></i> Tambah Anggota Keluarga
+            </button>
+            <a href="popup_konfirmasi.html" class="btn-cyan">
+                <i class="fa-solid fa-check"></i> Konfirmasi Penambahan Data
+            </a>
+        </div>
+
+    </div>
+
+    <script>
+        function tambahAnggota() {
+            const container = document.getElementById('family-members-container');
+            const firstMember = container.querySelector('.family-member-section');
+            const newMember = firstMember.cloneNode(true);
+            newMember.querySelectorAll('input').forEach(input => input.value = '');
+            newMember.querySelectorAll('select').forEach(select => select.selectedIndex = 0);
+            container.appendChild(newMember);
+            updateNomorUrut();
+            newMember.scrollIntoView({ behavior: 'smooth' });
+        }
+        function hapusAnggota(button) {
+            button.closest('.family-member-section').remove();
+            updateNomorUrut();
+        }
+        function updateNomorUrut() {
+            document.querySelectorAll('.family-member-section').forEach((section, index) => {
+                section.querySelector('.member-title').textContent = 'Anggota Keluarga ' + (index + 1);
+            });
+        }
+    </script>
+</body>
+</html>
